@@ -140,7 +140,7 @@ brew install cmake
 ### Install Dependencies
 
 ```bash
-brew install boost fontconfig freeimage glfw3 glm
+brew install boost fontconfig freeimage glbinding glfw3 glm
 ```
 
 ### Build Steps
