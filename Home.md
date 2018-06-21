@@ -53,6 +53,13 @@ CMake Options:
 ```
 vcpkg install --triplet x64-windows boost freeimage freetype glbinding glfw3 glm
 ```
+Using freetype installed using the above command is sufficient for developement purposes. However, if the intention behind building forge is to create a custom package(using `cpack`), then we recommend using a static version of freetype that can be installed in vcpkg using the instructions from [this](https://github.com/arrayfire/forge/wiki/Static-freetype-library-in-x64-windows-triplet-of-vcpkg) page.
+
+As of writing this page, there is an issue with freetype (dynamic library version) provided by vcpkg when we do the following
+```cmake
+install(FILES $<TARGET_FILE:Freetype::Freetype> ...)
+```
+freetype link-library(lib file) is installed instead of the dll file. Until this is fixed upstream, the above mentioned work around can be employed to correctly package forge usign `cpack`.
 
 ### Build Steps
 
