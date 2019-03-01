@@ -51,7 +51,7 @@ CMake Options:
 ### Install Dependencies
 
 ```
-vcpkg install --triplet x64-windows boost freeimage freetype glbinding glfw3 glm
+vcpkg install --triplet x64-windows boost freeimage freetype glfw3 glm
 ```
 Using freetype installed using the above command is sufficient for developement purposes. However, if the intention behind building forge is to create a custom package(using `cpack`), then we recommend using a static version of freetype that can be installed in vcpkg using the instructions from [this](https://github.com/arrayfire/forge/wiki/Static-freetype-library-in-x64-windows-triplet-of-vcpkg) page.
 
@@ -106,7 +106,7 @@ sudo apt-get install -y cmake-curses-gui
 ```bash
 sudo apt-get install -y libboost-all-dev libfontconfig1-dev libfreeimage-dev libglfw3-dev libglm-dev
 ```
-Please follow instructions over [here](https://github.com/cginternals/glbinding#install-instructions) to install **glbinding**. Fontconfig package installs freetype as it's dependency.
+Fontconfig package installs freetype as it's dependency.
 
 ### Build Steps
 
@@ -147,7 +147,7 @@ brew install cmake
 ### Install Dependencies
 
 ```bash
-brew install boost fontconfig freeimage glbinding glfw3 glm
+brew install boost fontconfig freeimage glfw3 glm
 ```
 
 ### Build Steps
