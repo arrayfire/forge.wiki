@@ -7,8 +7,8 @@ Document Outline:
 * [OS Specific Build Steps](#os-specific-build-steps)
     * [Windows](#windows)
         * [Prerequisites](#prerequisites)
-        * [Install Dependencies](#install-dependencies)
         * [Build Steps](#build-steps)
+        * [Install Dependencies](#install-dependencies)
     * [Linux](#linux)
         * [Prerequisites](#prerequisites-1)
         * [Install Dependencies](#install-dependencies-1)
@@ -66,33 +66,23 @@ CMake Options:
 
 ### Prerequisites
 
-- Microsoft Visual Studio 2015 or later
+- Microsoft Visual Studio 2017 or later
 - [CMake][12] v3.5.1 and above
 - [vcpkg][11] (latest version)
-
-### Install Dependencies
-
-```
-vcpkg install --triplet x64-windows boost freeimage freetype glfw3
-```
-Using freetype installed using the above command is sufficient for developement purposes. However, if the intention behind building forge is to create a custom package(using `cpack`), then we recommend using a static version of freetype that can be installed in vcpkg using the instructions from [this][13] page.
-
-As of writing this page, there is an issue with freetype (dynamic library version) provided by vcpkg when we do the following
-```cmake
-install(FILES $<TARGET_FILE:Freetype::Freetype> ...)
-```
-freetype link-library(lib file) is installed instead of the dll file. Until this is fixed upstream, the above mentioned work around can be employed to correctly package forge usign `cpack`.
 
 ### Build Steps
 
 __1. Configure__
+Dependency installation is also taken care of by the below cmake configure command.
 ```cmd
 cd forge
 mkdir build
 cd build
 cmake -G "Visual Studio 16 2019" -A x64 \
-  -DCMAKE_TOOLCHAIN_FILE="<vcpkg_dir>\scripts\buildsystems\vcpkg.cmake" ..
+  -DCMAKE_TOOLCHAIN_FILE="<vcpkg_dir>\scripts\buildsystems\vcpkg.cmake" \
+  -DVCPKG_MANIFEST_DIR=..\vcpkg ..
 ```
+
 
 If you are building the CUDA examples with Visual Studio 2017 (v15.5 and
 above), you will need to point to the v140(or later) toolset during the configuration
@@ -109,6 +99,15 @@ __2. Build ArrayFire__
 
 Once Forge has been configured, you may build Forge by opening the
 `build\Forge.sln` file in Visual Studio.
+
+### Install Dependencies
+
+With latest master, there is no need to install dependencies manually. However, in the case your workflow is setup in such fashion do keep note of the following points.
+- Using freetype installed in vcpkg folder is sufficient for developement purposes. However, if the intention behind building forge is to create a custom package(using `cpack`), then we recommend using a static version of freetype that can be installed in vcpkg using the instructions from [this][13] page.
+- As of writing this page, there is an issue with freetype (dynamic library version) provided by vcpkg when we do the following: freetype link-library(lib file) is installed instead of the dll file. Until this is fixed upstream, the above mentioned work around can be employed to correctly package forge usign `cpack`.
+```cmake
+install(FILES $<TARGET_FILE:Freetype::Freetype> ...)
+```
 
 ## Linux
 
