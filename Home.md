@@ -73,6 +73,7 @@ CMake Options:
 ### Build Steps
 
 __1. Configure__
+
 Dependency installation is also taken care of by the below cmake configure command.
 ```cmd
 cd forge
