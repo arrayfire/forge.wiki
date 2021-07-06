@@ -185,6 +185,14 @@ To change the install prefix use
 cmake .. -DCMAKE_INSTALL_PREFIX=/path/to/install/dir
 ```
 
+### Installation
+
+Make sure you are still in `build` folder, then:
+
+``` bash
+make install
+```
+
 [1]: http://www.glfw.org/
 [2]: https://www.libsdl.org/
 [3]: http://www.freetype.org/
